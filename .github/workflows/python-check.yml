@@ -1,0 +1,26 @@
+name: Python Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+    - name: Check Python syntax
+      run: |
+        python -m py_compile *.py
+        python -m py_compile policy_checker.py
+        python -m py_compile examples/*.json
+    - name: Run policy checker on examples
+      run: |
+        python main.py examples/safe_policy.json
+        python main.py examples/risky_policy.json

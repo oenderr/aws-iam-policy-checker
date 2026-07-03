@@ -1,0 +1,2 @@
+# Python dependencies for aws-iam-policy-checker
+# Currently no external dependencies; uses only Python standard library
